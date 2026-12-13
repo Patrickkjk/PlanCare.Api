@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: plancare-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: plancare
+      POSTGRES_PASSWORD: plancare123
+      POSTGRES_DB: plancare
+    ports:
+      - "5432:5432"
+    volumes:
+      - plancare-data:/var/lib/postgresql/data
+
+volumes:
+  plancare-data:

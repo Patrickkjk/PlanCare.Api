@@ -1,0 +1,13 @@
+@PlanCare.Api_HostAddress = http://localhost:5119
+
+### Health check
+GET {{PlanCare.Api_HostAddress}}/api/health
+Accept: application/json
+
+### Plano de saúde de um usuário
+GET {{PlanCare.Api_HostAddress}}/api/health-plans?name=Maria Silva&company=Acme
+Accept: application/json
+
+### Usuário inexistente (deve retornar 404)
+GET {{PlanCare.Api_HostAddress}}/api/health-plans?name=Fulano&company=Acme
+Accept: application/json
